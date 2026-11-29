@@ -136,6 +136,8 @@
     '.zrow{display:flex;align-items:center;gap:12px;padding:12px 4px;text-decoration:none;color:#0b2a3d;border:0;background:none;width:100%;text-align:left;font:inherit;cursor:pointer}.zrow+.zrow{border-top:1px solid #eef3f6}.zrow i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--c,#eef6fb);color:var(--k,#1380b8)}.zrow i .zsi{width:19px;height:19px}.zrow span{flex:1}.zrow b{display:block;font:800 14px ' + F + '}.zrow small{display:block;font:600 11.5px ' + F + ';color:#7a8b96}.zrow em{font-style:normal;color:#9cb3c1}.zrow em .zsi{width:18px;height:18px}' +
     '.zmc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zmc button{border:0;padding:14px;border-radius:20px;color:#fff;min-height:108px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;font-family:' + F + '}.zmc .zsi{width:24px;height:24px}.zmc b{margin-top:auto;font:800 14px ' + F + '}.zmc small{font:600 11px ' + F + ';opacity:.9}' +
     '.zfm{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#f5f8fa;margin-bottom:8px}.zfm .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1380b8;font:800 15px ' + F + '}.zfm div{flex:1;min-width:0}.zfm b{display:block;font:800 13.5px ' + F + ';color:#0b2a3d}.zfm small{font:600 11.5px ' + F + ';color:#7a8b96}.zfm button{border:0;background:none;color:#c0254a;padding:6px;cursor:pointer}.zfm button .zsi{width:18px;height:18px}' +
+    '.zshr{position:relative;padding:18px 16px 16px;border-radius:20px;background:linear-gradient(140deg,#e6f3fb,#d2e9f7);border:1.5px solid #c6e2f4;text-align:center;font-family:' + F + '}.zshr i{display:block;font-style:normal;font-size:34px;margin-bottom:6px}.zshr b{display:block;font:800 15.5px/1.35 ' + F + ';color:#0b3d5c}.zshr small{display:block;margin-top:4px;font:600 12.5px/1.4 ' + F + ';color:#4d6878}' +
+    '.zshb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px;border:0;border-radius:15px;background:#25d366;color:#fff;font:800 14.5px ' + F + ';cursor:pointer;box-shadow:0 8px 18px -8px rgba(37,211,102,.7)}.zshb svg{width:20px;height:20px}' +
     '.zadd{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border-radius:14px;border:2px dashed #9cc9e4;background:none;color:#1380b8;font:800 13px ' + F + ';cursor:pointer}.zadd .zsi{width:18px;height:18px}' +
     '.zff{display:none;margin-top:10px}.zff.on{display:block}.zff label{display:block;margin:8px 0 4px;font:700 11.5px ' + F + ';color:#5d707c}.zff input,.zff select{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid #e1e9ef;background:#fbfdfe;font:600 14px ' + F + ';color:#14232c}.zff .r2{display:flex;gap:8px}.zff .r2>div{flex:1}' +
     '.zff .go{display:block;margin:14px auto 0;border:0;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#2fd07f,#1f9a64);color:#fff;font:800 13px ' + F + ';cursor:pointer}.zff input.inv{border-color:#e0345c}' +
@@ -553,7 +555,7 @@
     after(vz);
     /* ME page */
     var vm = document.createElement("div"); vm.className = "zview"; vm.id = "zv-me";
-    vm.innerHTML = hero("/img/hero/me.svg?v=2", T("എന്റെ ZEST", "My ZEST"), T("എന്റെയും കുടുംബത്തിന്റെയും വിവരങ്ങൾ", "Me and my family"));
+    vm.innerHTML = hero("/img/hero/me.svg?v=2", T("എന്റെ ZEST", "My ZEST"), T("ആപ്പിൽ എന്റെ ഇടം", "My space in the app"));
     after(vm);
     var vm2 = document.createElement("div"); vm2.className = "zview"; vm2.id = "zv-me2"; vm2.setAttribute("data-noi18n", "");
     document.body.appendChild(vm2); renderMe(vm2);
@@ -581,14 +583,9 @@
   function setFam(l) { try { localStorage.setItem(FK, JSON.stringify(l)); } catch (e) {} }
   var REL = ML ? ["ഭർത്താവ്", "ഭാര്യ", "മകൻ", "മകൾ", "അച്ഛൻ", "അമ്മ", "സഹോദരൻ", "സഹോദരി", "മറ്റുള്ളവ"] : ["Husband", "Wife", "Son", "Daughter", "Father", "Mother", "Brother", "Sister", "Other"];
   function renderMe(el) {
-    var L = fam();
+    try { localStorage.removeItem(FK); } catch (e) {}
     el.innerHTML = '<div class="in">' +
-      '<div class="zsh">' + T("എന്റെ കുടുംബം", "My family") + '</div><div class="zcd">' +
-      (L.length ? L.map(function (p, i) { return '<div class="zfm"><span class="av">' + esc((p.n || "?").trim().charAt(0).toUpperCase()) + '</span><div><b>' + esc(p.n) + '</b><small>' + esc(p.r) + (p.a ? ' · ' + esc(p.a) : '') + '</small></div><button type="button" data-d="' + i + '" aria-label="' + T("നീക്കം ചെയ്യുക", "Remove") + '">' + ic("trash") + '</button></div>'; }).join("") : '<p style="margin:0 0 10px;font:600 12.5px ' + F + ';color:#7a8b96;text-align:center">' + T("കുടുംബാംഗങ്ങളെ ചേർത്തിട്ടില്ല", "No family members added yet") + '</p>') +
-      '<button type="button" class="zadd">' + ic("plus") + T("കുടുംബാംഗത്തെ ചേർക്കാം", "Add family member") + '</button>' +
-      '<div class="zff"><div class="r2"><div><label>' + T("പേര്", "Name") + ' *</label><input id="zf-n" maxlength="40"></div><div><label>' + T("ബന്ധം", "Relation") + ' *</label><select id="zf-r">' + REL.map(function (r) { return '<option>' + r + '</option>'; }).join("") + '</select></div></div>' +
-      '<label>' + T("വയസ്സ് / ക്ലാസ്", "Age / class") + '</label><input id="zf-a" maxlength="20" placeholder="' + T("ഉദാ: 42 വയസ്സ് / Class 9", "e.g. 42 years / Class 9") + '"><button type="button" class="go">' + T("ചേർക്കാം", "Add") + '</button></div>' +
-      '</div>' +
+      '<div class="zsh">' + T("കുടുംബവുമായി ഷെയർ ചെയ്യാം", "Share with family") + '</div><div class="zshr"><i>📲</i><b>' + T("ZEST ആപ്പ് കുടുംബത്തിനും കൂട്ടുകാർക്കും", "ZEST app for your family & friends") + '</b><small>' + T("ഒറ്റ ക്ലിക്കിൽ ആപ്പിന്റെ ലിങ്ക് വാട്സ്ആപ്പിൽ അയക്കാം", "Send the app link on WhatsApp in one tap") + '</small><button type="button" class="zshb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>' + T("വാട്സ്ആപ്പിൽ ഷെയർ ചെയ്യാം", "Share on WhatsApp") + '</button></div>' +
       '<div class="zsh">' + T("എന്റെ കാർഡുകൾ", "My cards") + '</div><div class="zmc"><button type="button" data-c="donor" style="background:linear-gradient(140deg,#ff6a7e,#c8102e)">' + ic("drop") + '<b>' + T("എന്റെ ഡോണർ കാർഡ്", "My donor card") + '</b><small>' + T("ബ്ലഡ് ബാങ്ക്", "Blood Bank") + '</small></button><button type="button" data-c="stu" style="background:linear-gradient(140deg,#9b7bff,#6a4ee0)">' + ic("cap") + '<b>' + T("എന്റെ പഠന ഇടം", "My study space") + '</b><small>Students Corner</small></button></div>' +
       '<div class="zsh">' + T("സെറ്റിംഗ്സ്", "Settings") + '</div><div class="zcd" style="padding:4px 12px">' +
       '<a class="zrow" href="#notify" style="--c:#fff3dc;--k:#c77700"><i>' + ic("bell") + '</i><span><b>' + T("നോട്ടിഫിക്കേഷൻ", "Notifications") + '</b><small>' + T("പുതിയ അറിയിപ്പുകൾ", "New updates") + '</small></span><em>' + ic("arr") + '</em></a>' +
@@ -597,13 +594,11 @@
       '<a class="zrow" href="#voice" style="--c:#e8f3fb;--k:#1380b8"><i><b style="font:700 15px/1 Inter,sans-serif">🔊</b></i><span><b>' + T("ശബ്ദം", "Voice") + '</b><small>' + (function () { var a = "", b = ""; try { a = localStorage.getItem("zestVoiceML") || ""; b = localStorage.getItem("zestVoiceEN") || ""; } catch (e) {} return a || b ? T("തിരഞ്ഞെടുത്തത്", "Selected") : T("ഫോണിന്റെ സാധാരണ ശബ്ദം", "Phone default"); })() + '</small></span><em>' + ic("arr") + '</em></a>' +
       '</div>' +
       '<div class="zsh">' + T("ZEST-ൽ ചേരാം", "Join ZEST") + '</div></div>';
-    var ff = el.querySelector(".zff");
-    el.querySelector(".zadd").onclick = function () { ff.classList.toggle("on"); if (ff.classList.contains("on")) el.querySelector("#zf-n").focus(); };
-    el.querySelector(".zff .go").onclick = function () {
-      var n = el.querySelector("#zf-n"), v = n.value.trim(); if (!v) { n.classList.add("inv"); n.focus(); return; }
-      var l = fam(); l.push({ n: v, r: el.querySelector("#zf-r").value, a: el.querySelector("#zf-a").value.trim() }); setFam(l); renderMe(el);
+    el.querySelector(".zshb").onclick = function () {
+      var msg = T("നാട് വളരാൻ നാടിനൊപ്പം 🌿\n\nZEST for Peace-ന്റെ ആപ്പ് ഇപ്പോൾ ലഭ്യമാണ്. അറിയിപ്പുകൾ, ബ്ലഡ് ബാങ്ക്, ലൈബ്രറി, സ്റ്റുഡന്റ്സ് കോർണർ… എല്ലാം ഒരിടത്ത്.\n\n📲 ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ:\nhttps://zestforpeace.com/app/",
+        "ZEST for Peace 🌿\n\nThe ZEST app is now available – updates, blood bank, library, students corner… all in one place.\n\n📲 Install the app:\nhttps://zestforpeace.com/app/");
+      location.href = "https://wa.me/?text=" + encodeURIComponent(msg);
     };
-    el.querySelectorAll(".zfm button").forEach(function (b) { b.onclick = function () { var l = fam(); l.splice(+b.dataset.d, 1); setFam(l); renderMe(el); }; });
     el.querySelector('[data-c=donor]').onclick = function () { loadMed(function () { ZestMed.open("blood"); }); };
     el.querySelector('[data-c=stu]').onclick = function () { clickHash("#students"); };
   }
