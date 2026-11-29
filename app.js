@@ -52,6 +52,7 @@
     'html.zapp header.main .burger,html.zapp .zmh-bg{border-radius:50%!important;background:#1380b8!important}html.zapp header.main .burger span,html.zapp .zmh-bg span{background:#fff!important}' +
     'html.zapp header.main .wrap,html.zapp .zmh-w{padding-top:.3rem!important;padding-bottom:.4rem!important}' +
     'html.zapp[data-zt=home] #centre-info{padding-top:1rem!important}' +
+    '.zsgw{display:none;padding:0 16px 18px}html.zapp .zsgw{display:block}#zsg-home{order:99}html.zapp:not([data-zt=home]) #zsg-home{display:none}.zsgw .zsg{margin-top:6px}' +
     'html.zapp body>section:not(#centre-info){padding-top:2.2rem!important;padding-bottom:1.4rem!important}' +
     'html.zapp body>section:not(#centre-info) .wrap>.tag{margin:0 0 .3rem!important;font:400 .95rem/1.25 Inter,"Noto Sans Malayalam",sans-serif!important;letter-spacing:.03em!important;gap:.6rem!important}html.zapp body>section:not(#centre-info) .wrap>.tag::before{width:1.25rem!important;height:1.25rem!important}' +
     'html.zapp body>section:not(#centre-info) .wrap>h2{position:relative!important;font:600 clamp(1.05rem,5.7vw,1.6rem)/1.3 Inter,"Noto Sans Malayalam",sans-serif!important;letter-spacing:-.01em!important;margin:0 0 1.3rem!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}' +
@@ -241,11 +242,25 @@
     var b = hd.querySelector(".burger,#bg,button:last-of-type"); if (b && b.parentNode) b.parentNode.insertBefore(a, b); else hd.appendChild(a);
   }
 
+  /* "What else should we add?" suggestion box – reused on Home, Updates and PRIME */
+  function sgBox(tag) {
+    var w = document.createElement("div"); w.className = "zsg"; w.setAttribute("data-noi18n", "");
+    w.innerHTML = '<div class="zsg-h"><i>💡</i><span><b>' + T("ഇനി എന്തൊക്കെ വേണം?", "What else should we add?") + '</b><small>' + T("പുതിയ ഫീച്ചർ നിർദ്ദേശിക്കാം", "Suggest a new feature") + '</small></span></div>' +
+      '<textarea rows="3" placeholder="' + T("നിങ്ങളുടെ ആശയം ഇവിടെ എഴുതൂ…", "Type your idea…") + '"></textarea><button type="button">' + T("സബ്മിറ്റ്", "Submit") + '</button>';
+    w.querySelector("button").onclick = function () {
+      var ta = w.querySelector("textarea"), v = ta.value.trim();
+      if (!v) { ta.focus(); ta.classList.add("err"); setTimeout(function () { ta.classList.remove("err"); }, 900); return; }
+      zWho(T("💡 " + tag + " – നിർദ്ദേശം", "💡 " + tag + " – Suggestion"), v);
+    };
+    return w;
+  }
   function ready(fn) { if (document.readyState !== "loading") setTimeout(fn, 0); else document.addEventListener("DOMContentLoaded", fn); }
   ready(function () {
     document.body.appendChild(nav);
     if (CI) {
       var hd = document.querySelector("header.zmh"); if (hd) { hd.insertAdjacentHTML("afterend", hero("/img/hero/info.svg?v=2", T("ZEST ബുള്ളറ്റിൻ", "ZEST Bulletin"), T("പരിപാടികൾ, അറിയിപ്പുകൾ, ജോലി ഒഴിവുകൾ", "Programs, announcements and job updates"))); bell(hd.querySelector(".wrap") || hd); }
+      var cf = document.querySelector("footer.addr"), cw = document.createElement("div"); cw.className = "zsgw"; cw.appendChild(sgBox(T("അറിയിപ്പ് പേജ്", "Updates page")));
+      if (cf) cf.before(cw); else document.body.appendChild(cw);
       mark("info"); return;
     }
     home();
@@ -519,6 +534,8 @@
     var pv = document.createElement("section"); pv.id = "zprime2";
     pv.innerHTML = '<div class="wrap"><p class="tag" data-noi18n>App Exclusive</p><h2 class="ml zh2 in" data-noi18n>' + T("ZEST പ്രൈം സേവനങ്ങൾ", "ZEST PRIME SPOT") + '</h2>' + primeGrid(false).replace('class="zpg"', 'class="zpg" data-noi18n') + '</div>';
     if (ci) ci.after(pv); else document.body.appendChild(pv); wirePrime(pv);
+    /* suggestion box at the end of Home */
+    var hs = document.createElement("section"); hs.id = "zsg-home"; hs.className = "zsgw"; hs.appendChild(sgBox(T("ഹോം", "Home"))); document.body.appendChild(hs);
     /* PRIME page */
     var vp = document.createElement("div"); vp.className = "zview"; vp.id = "zv-prime";
     vp.innerHTML = hero("/img/hero/prime.svg?v=2", "ZEST PRIME", T("APP EXCLUSIVE സേവനങ്ങൾ", "APP EXCLUSIVE services")) + '<div class="in" data-noi18n>' + primeGrid(true) +
