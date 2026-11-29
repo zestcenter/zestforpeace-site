@@ -1,3 +1,5 @@
 [build]
   publish = "."
   command = ""
+  # Site is hosted on GitHub Pages (zestforpeace.com). Skip Netlify builds so pushes don't use Netlify credits.
+  ignore = "exit 0"
