@@ -257,6 +257,18 @@
     return w;
   }
   function ready(fn) { if (document.readyState !== "loading") setTimeout(fn, 0); else document.addEventListener("DOMContentLoaded", fn); }
+  /* updates reach phones even when the app is only resumed (not fully closed):
+     check for a new version on resume; when one is installed, reload the next time the app comes back to the screen */
+  (function () {
+    if (!("serviceWorker" in navigator)) return;
+    var fresh = false, hiddenAt = 0, had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (had) fresh = true; had = true; });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (fresh) { location.reload(); return; }
+      if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+    });
+  })();
   ready(function () {
     document.body.appendChild(nav);
     if (CI) {
