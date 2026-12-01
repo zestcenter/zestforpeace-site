@@ -15,7 +15,7 @@
 <meta property="og:description" content="The official app of ZEST for Peace, Kodencheri. Free for Android and iPhone.">
 <meta property="og:url" content="https://zestforpeace.com/app/">
 <meta property="og:image" content="https://zestforpeace.com/icons/icon-512.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<script>/* app install only on the app address (zestcenter.github.io) and on iPhone; zestforpeace.com stays a normal website on Android */(function(){var h=location.hostname.replace(/^www\./,""),i=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),s=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(h!=="zestforpeace.com"||i||s)document.write('<link rel="manifest" href="/manifest.webmanifest">')})()</script>
 <meta name="theme-color" content="#1380b8">
 <meta name="apple-mobile-web-app-title" content="ZEST APP">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -106,7 +106,7 @@ h1{margin:0;color:#fff;font-size:2rem;font-weight:800;letter-spacing:.02em;text-
 </div>
 
 <p class="free">Free · Android &amp; iPhone · Updates automatically</p>
-<a class="site" href="/">Open the website instead →</a>
+<a class="site" href="https://zestforpeace.com/">Open the website instead →</a>
 </main>
 <script>
 (function(){
@@ -117,6 +117,7 @@ var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform
 var ins=document.getElementById("ins"),hint=document.getElementById("hint"),done=document.getElementById("done"),ev=null;
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;hint.hidden=true});
 ins.addEventListener("click",function(){
+if(!ios&&/(^|\.)zestforpeace\.com$/.test(location.hostname)){location.href="https://zestcenter.github.io/app/";return}
 if(ev){ev.prompt();ev.userChoice.then(function(r){if(r&&r.outcome==="accepted"){ins.hidden=true;done.hidden=false}ev=null});return}
 hint.innerHTML=ios?"In <b>Safari</b>, tap <b>Share</b> → <b>Add to Home Screen</b>.":"Tap Chrome's <b>⋮</b> menu → <b>Install app</b>.";hint.hidden=false});
 addEventListener("appinstalled",function(){ins.hidden=true;hint.hidden=true;done.hidden=false});
