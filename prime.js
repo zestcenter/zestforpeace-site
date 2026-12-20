@@ -63,7 +63,7 @@
   /* section order on the website: Projects, About us, Bulletin, App Exclusive */
   function reorder() {
     var anchor = document.getElementById("zwh") || document.querySelector("header.main,header#top"); if (!anchor) return;
-    var ids = ["programs", "about", "clubs", "centre-info", "zprime", "zgz"], prev = anchor;
+    var ids = ["programs", "about", "numbers", "clubs", "centre-info", "zprime", "zgz"], prev = anchor;
     ids.forEach(function (id) { var e = document.getElementById(id); if (!e) return; if (prev.nextElementSibling !== e) prev.after(e); prev = e; });
   }
   reorder(); document.addEventListener("DOMContentLoaded", reorder); addEventListener("load", reorder); setTimeout(reorder, 1500);
