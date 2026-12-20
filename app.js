@@ -906,6 +906,18 @@
     c += P + ".zpk-im h3{font-weight:800!important;text-shadow:0 2px 10px rgba(0,0,0,.55)!important}";
     c += P + ".zpk-im h3:after{width:48px!important;height:4px!important;background:linear-gradient(90deg,#1E90CF,#bfe3f6)!important}";
     c += P + ".zpk-b p{font-size:13.5px!important;line-height:1.7!important;font-weight:500!important;color:#1f4560!important}";
+    /* ---- project card: timeline style, dark brand blue ---- */
+    (function () {
+      var Q = P.replace("html.zapp:not(#_a):not(#_b)", "html.zapp:not(#_a):not(#_b):not(#_c)");
+      c += Q + ".zpk{background:#fff!important;border:0!important;border-top:6px solid #0B5D8F!important;box-shadow:0 18px 34px -16px rgba(11,61,92,.6)!important}";
+      c += Q + ".zpk-b p{border-left:5px solid #1E90CF!important;padding-left:14px!important;color:#0b2a3d!important;font-weight:600!important;background:linear-gradient(90deg,rgba(30,144,207,.12),transparent)!important;border-radius:0 14px 14px 0!important}";
+      c += Q + ".zpk ul{background:transparent!important;border:0!important;border-radius:0!important;position:relative!important;padding:6px 4px 6px 0!important}";
+      c += Q + ".zpk ul:before{content:'';position:absolute;left:23px;top:24px;bottom:24px;width:3px;border-radius:3px;background:linear-gradient(180deg,#1E90CF,#0B3D5C)}";
+      c += Q + ".zpk li{position:relative!important;gap:14px!important;padding:10px 0!important;border:0!important}" + Q + ".zpk li+li{border-top:0!important}";
+      c += Q + ".zpk li i{width:42px!important;height:42px!important;border-radius:50%!important;background:linear-gradient(135deg,#1E90CF,#0B3D5C)!important;color:#fff!important;display:grid!important;place-items:center!important;box-shadow:0 0 0 4px #fff,0 8px 14px -6px rgba(11,61,92,.8)!important;z-index:1}";
+      c += Q + ".zpk li i svg{width:23px!important;height:23px!important}" + Q + ".zpk .zk .ac{stroke:#cfeeff!important}";
+      c += Q + ".zpk li span{color:#0b2a3d!important;font-weight:700!important}" + Q + ".zpk-cut{border-top-color:#1380b8!important}";
+    })();
     (function () {
       var P2 = P.replace("html.zapp:not(#_a):not(#_b)", "html.zapp:not(#_a):not(#_b):not(#_c)");
       var ALL = CT.concat(PL, BG);
