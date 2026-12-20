@@ -899,6 +899,13 @@
     c += BG.map(function (x) { return P + x + " *"; }).join(",") + "{font-size:10px!important;font-weight:800!important}";
     c += [".zrv .sgb", ".go.zbgo", "#zmed .go.eqg", "#zmed .go", ".btn.lg[type=submit]", "#join button[type=submit]"].map(function (x) { return P + x; }).join(",") + "{background:linear-gradient(135deg,#1E90CF,#0B5D8F)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:transparent!important;box-shadow:0 4px 10px -3px rgba(11,93,143,.5)!important}";
     c += P + "#zlib button.rq{opacity:1!important}";
+    /* ---- project card: better photo crop + shade, font and colour ---- */
+    c += P + ".zpk{border:1px solid #cde3f2!important;box-shadow:0 16px 32px -16px rgba(11,93,143,.5)!important}";
+    c += P + ".zpk-im img{aspect-ratio:16/11!important;object-position:50% 32%!important;filter:saturate(1.1) contrast(1.05) brightness(1.02)}";
+    c += P + ".zpk-im:after{background:linear-gradient(180deg,rgba(11,93,143,.10) 0,transparent 30%,rgba(8,52,86,.55) 64%,rgba(5,26,44,.93) 100%)!important}";
+    c += P + ".zpk-im h3{font-weight:800!important;text-shadow:0 2px 10px rgba(0,0,0,.55)!important}";
+    c += P + ".zpk-im h3:after{width:48px!important;height:4px!important;background:linear-gradient(90deg,#1E90CF,#bfe3f6)!important}";
+    c += P + ".zpk-b p{font-size:13.5px!important;line-height:1.7!important;font-weight:500!important;color:#1f4560!important}";
     (function () {
       var P2 = P.replace("html.zapp:not(#_a):not(#_b)", "html.zapp:not(#_a):not(#_b):not(#_c)");
       var ALL = CT.concat(PL, BG);
