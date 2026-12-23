@@ -609,7 +609,7 @@ function render(rows, demo){
   $('programs').classList.toggle('tl', !!prog.length);
   $('info').classList.toggle('tl', !!info.length);
   $('programs').innerHTML = prog.length ? tl(prog, false, p => p.event_date ? `PROGRAM DATE · ${fmt(p.event_date)}` : `POSTED · ${fmt(p.created_at)}`) : EMPTY;
-  $('info').innerHTML = (demo ? '<div class="demo">Demo data – add Supabase keys in CONFIG</div>' : '') + (info.length ? tl(info, true, lastLbl) : EMPTY);
+  $('info').innerHTML = (info.length ? tl(info, true, lastLbl) : EMPTY);
   rows.forEach(fillD);
   const t0 = new Date(); t0.setHours(0,0,0,0);
   const dOf = p => { const v = p.kind === 'program' ? (p.event_date || p.last_date) : (p.last_date || p.event_date); if(!v) return null; const a = String(v).slice(0,10).split('-'); return Math.round((new Date(+a[0], a[1]-1, +a[2]) - t0) / 864e5); };
