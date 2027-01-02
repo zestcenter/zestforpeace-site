@@ -430,7 +430,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
           try {
             var fd = new FormData();
             fd.append("entry.1632416990", name); fd.append("entry.1816773413", f.house.value.trim()); fd.append("entry.678258537", f.age.value.trim());
-            fd.append("entry.2001662289", f.cls.value.trim() || "-"); fd.append("entry.143003087", f.wa.value.trim()); if (f.club.value) fd.append("entry.1402189304", f.club.value); fd.append("entry.402692972", f.fb.value.trim() || "-");
+            fd.append("entry.2001662289", f.cls.value.trim() || "-"); fd.append("entry.143003087", f.wa.value.trim()); if (f.club.value) fd.append("entry.1402189304", f.club.value); fd.append("entry.402692972", (f.blood.value ? "Blood group: " + f.blood.value + (f.fb.value.trim() ? " | " : "") : "") + (f.fb.value.trim() || (f.blood.value ? "" : "-")));
             fetch(GFORM, { method: "POST", mode: "no-cors", body: fd }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, "Blood group": f.blood.value, Comments: f.fb.value });
           } catch (x) {}
           set("zestUser", name);
@@ -438,7 +438,7 @@ window.zEntryMap = { "entry.1632416990": "Name", "entry.1816773413": "House", "e
         })
         .catch(function () {
           if (TESTING && navigator.onLine) { /* e.g. number already registered – testers still get in; details still go to the Google Sheet */
-            try { var fd2 = new FormData(); fd2.append("entry.1632416990", name); fd2.append("entry.1816773413", f.house.value.trim()); fd2.append("entry.678258537", f.age.value.trim()); fd2.append("entry.2001662289", f.cls.value.trim() || "-"); fd2.append("entry.143003087", f.wa.value.trim()); if (f.club.value) fd2.append("entry.1402189304", f.club.value); fd2.append("entry.402692972", f.fb.value.trim() || "-"); fetch(GFORM, { method: "POST", mode: "no-cors", body: fd2 }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, "Blood group": f.blood.value, Comments: f.fb.value }); } catch (x) {}
+            try { var fd2 = new FormData(); fd2.append("entry.1632416990", name); fd2.append("entry.1816773413", f.house.value.trim()); fd2.append("entry.678258537", f.age.value.trim()); fd2.append("entry.2001662289", f.cls.value.trim() || "-"); fd2.append("entry.143003087", f.wa.value.trim()); if (f.club.value) fd2.append("entry.1402189304", f.club.value); fd2.append("entry.402692972", (f.blood.value ? "Blood group: " + f.blood.value + (f.fb.value.trim() ? " | " : "") : "") + (f.fb.value.trim() || (f.blood.value ? "" : "-"))); fetch(GFORM, { method: "POST", mode: "no-cors", body: fd2 }).catch(function () {}); zSheet("register", { Name: name, House: f.house.value, Age: f.age.value, Class: f.cls.value, WhatsApp: f.wa.value, Club: f.club.value, "Blood group": f.blood.value, Comments: f.fb.value }); } catch (x) {}
             set("zestUser", name); unlock(name); return; }
           B.disabled = false; B.textContent = "SUBMIT"; err(E, "Submit ചെയ്യാനായില്ല, വീണ്ടും ശ്രമിക്കുക. (Could not submit – please try again.)"); });
     });

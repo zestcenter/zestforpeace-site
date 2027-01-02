@@ -187,6 +187,13 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   S = chr ? [S[0], SHARE2, ADD2, HOME2] : [MORE2, MENU2, SHARE2, ADD2, HOME2];
   var LAST = S.length - 1;
   var n = 0, FROM = /from=app/.test(location.search);
+  function fin() {
+    var o = document.getElementById("zfin");
+    if (!o) { o = document.createElement("div"); o.id = "zfin"; o.style.cssText = "position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:28px;background:#ebf6fd;text-align:center;font-family:inherit"; document.body.appendChild(o); }
+    o.innerHTML = '<div style="max-width:320px"><div style="font-size:64px;line-height:1">\uD83C\uDF89</div><p style="margin:18px 0 8px;font-size:13px;font-weight:800;letter-spacing:.12em;color:#1380b8">' + T("STEPS പിന്തുടരുക", "FOLLOW THE STEPS") + '</p><h2 style="margin:0;font-size:24px;line-height:1.35;color:#0b3d5c">' + T("Home Screen-ലെ Zest App ഐക്കൺ തുറക്കൂ 🎉", "Open the Zest App icon on your Home Screen 🎉") + '</h2><button id="zfb" style="margin-top:28px;background:none;border:0;color:#0b5d8f;font:700 14px inherit;font-family:inherit;letter-spacing:.08em">\u2190 ' + T("STEPS വീണ്ടും കാണുക", "SEE STEPS AGAIN") + '</button></div>';
+    o.style.display = "flex";
+    document.getElementById("zfb").onclick = function () { o.style.display = "none"; n = 0; draw(); };
+  }
   function draw() {
     document.documentElement.lang = L;
     [].forEach.call(document.querySelectorAll("#lg b"), function (b) { b.className = b.dataset.l === L ? "on" : ""; });
@@ -200,7 +207,7 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
     var bk = document.getElementById("bk"); bk.textContent = "← BACK"; bk.style.visibility = (n || FROM) ? "visible" : "hidden";
     document.getElementById("nx").textContent = n === 0 ? "SHOW STEPS →" : n < LAST ? "NEXT →" : "DONE";
   }
-  document.getElementById("nx").onclick = function () { if (n < LAST) { n++; draw(); } else { var sf = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|GSA|MicroMessenger/.test(navigator.userAgent); if (sf) { n = 0; draw(); } else { location.href = "x-safari-" + location.origin + "/iphone/"; } } };
+  document.getElementById("nx").onclick = function () { if (n < LAST) { n++; draw(); } else { var sf = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|GSA|MicroMessenger/.test(navigator.userAgent); if (sf) { fin(); } else { location.href = "x-safari-" + location.origin + "/iphone/"; } } };
   document.getElementById("bk").onclick = function () { if (n) { n--; draw(); } else if (FROM) { location.href = "/app/"; } };
   document.getElementById("lg").onclick = function () { L = L === "ml" ? "en" : "ml"; try { localStorage.setItem("zestLang", L); } catch (e) {} draw(); };
   draw();
