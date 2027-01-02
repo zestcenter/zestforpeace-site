@@ -2,7 +2,7 @@
 <html lang="ml">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Zest App – iPhone</title>
 <script>/* app install only on the app address (zestcenter.github.io) and on iPhone; zestforpeace.com stays a normal website on Android */(function(){var h=location.hostname.replace(/^www\./,""),i=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),s=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(h!=="zestforpeace.com"||i||s)document.write('<link rel="manifest" href="/manifest.webmanifest">')})()</script>
@@ -131,6 +131,12 @@ body{background:linear-gradient(180deg,#e9f4fb 0,#fff 34%,#f1f8fd 72%,#dcedf9 10
 
 .ph{width:212px;height:320px;margin-top:20px;border:3px solid #1a232d;border-bottom:0;border-radius:36px 36px 0 0;box-shadow:0 18px 30px -16px rgba(11,61,92,.5)}
 .ph:before{top:7px;width:52px;height:15px;margin-left:-26px}
+
+html,body{touch-action:pan-y;-webkit-text-size-adjust:100%}
+.ft{position:fixed!important;left:0;right:0;bottom:0;margin:0!important;height:calc(78px + env(safe-area-inset-bottom));box-sizing:border-box;align-items:center;background:transparent}
+.bk{width:92px;height:50px;padding:0!important;display:flex;align-items:center;justify-content:flex-start}
+.nx{width:172px;height:50px;padding:0!important;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px!important;letter-spacing:.08em}
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -192,13 +198,14 @@ body{background:linear-gradient(180deg,#e9f4fb 0,#fff 34%,#f1f8fd 72%,#dcedf9 10
     document.getElementById("d").textContent = s.d;
     document.getElementById("dots").innerHTML = S.map(function (_, i) { return '<i class="' + (i === n ? "on" : i < n ? "dn" : "") + '"></i>'; }).join("");
     var bk = document.getElementById("bk"); bk.textContent = "← BACK"; bk.style.visibility = (n || FROM) ? "visible" : "hidden";
-    document.getElementById("nx").textContent = n < LAST ? "NEXT →" : "OPEN IN SAFARI";
+    document.getElementById("nx").textContent = n === 0 ? "SHOW STEPS →" : n < LAST ? "NEXT →" : "DONE";
   }
-  document.getElementById("nx").onclick = function () { if (n < LAST) { n++; draw(); } else { location.href = "x-safari-" + location.origin + "/iphone/"; } };
+  document.getElementById("nx").onclick = function () { if (n < LAST) { n++; draw(); } else { var sf = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|GSA|MicroMessenger/.test(navigator.userAgent); if (sf) { n = 0; draw(); } else { location.href = "x-safari-" + location.origin + "/iphone/"; } } };
   document.getElementById("bk").onclick = function () { if (n) { n--; draw(); } else if (FROM) { location.href = "/app/"; } };
   document.getElementById("lg").onclick = function () { L = L === "ml" ? "en" : "ml"; try { localStorage.setItem("zestLang", L); } catch (e) {} draw(); };
   draw();
 })();
 </script>
+<script>["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()},{passive:false})});var _lt=0;document.addEventListener("touchend",function(x){var t=Date.now();if(t-_lt<350)x.preventDefault();_lt=t},{passive:false});</script>
 </body>
 </html>
