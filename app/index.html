@@ -99,7 +99,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catc
 var sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if(sa){location.replace("/");return}
 var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-if(ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|GSA|MicroMessenger/.test(ua)){location.replace("/iphone/");return}
+if(ios){location.replace("/iphone/");return}
 var ins=document.getElementById("ins"),hint=document.getElementById("hint"),done=document.getElementById("done"),ev=null;
 var mode=/android/i.test(ua)?"and":"ios",stp=document.getElementById("stp");
 function setMode(m){mode=m;[].forEach.call(document.querySelectorAll("#dv button"),function(b){b.className=b.dataset.m===m?"on":""});stp.className="stp"+(m==="ios"?" on":"");hint.hidden=true}
