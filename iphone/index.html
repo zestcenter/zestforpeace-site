@@ -137,6 +137,16 @@ html,body{touch-action:pan-y;-webkit-text-size-adjust:100%}
 .bk{width:92px;height:50px;padding:0!important;display:flex;align-items:center;justify-content:flex-start}
 .nx{width:172px;height:50px;padding:0!important;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px!important;letter-spacing:.08em}
 body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+
+#zfin{overflow:hidden}.zcfw{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.zcf{position:absolute;top:-24px;opacity:0;animation:zfall linear infinite}
+@keyframes zfall{0%{transform:translateY(-10px) rotate(0) translateX(0);opacity:0}8%{opacity:1}100%{transform:translateY(105vh) rotate(720deg) translateX(30px);opacity:.9}}
+.zpop{font-size:72px;line-height:1;display:inline-block;animation:zpop 1s cubic-bezier(.2,1.6,.4,1) both,zwig 2.4s ease-in-out 1s infinite;transform-origin:50% 80%}
+@keyframes zpop{0%{transform:scale(0) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes zwig{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-12deg) scale(1.08)}50%{transform:rotate(0) scale(1)}75%{transform:rotate(12deg) scale(1.08)}}
+#zfin>div:not(.zcfw){position:relative;z-index:2;animation:zup .7s ease .25s both}
+@keyframes zup{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.zcf,.zpop,#zfin>div:not(.zcfw){animation:none!important}.zcf{display:none}}
 </style>
 </head>
 <body>
@@ -190,7 +200,10 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   function fin() {
     var o = document.getElementById("zfin");
     if (!o) { o = document.createElement("div"); o.id = "zfin"; o.style.cssText = "position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:28px;background:#ebf6fd;text-align:center;font-family:inherit"; document.body.appendChild(o); }
-    o.innerHTML = '<div style="max-width:320px"><div style="font-size:64px;line-height:1">\uD83C\uDF89</div><p style="margin:18px 0 8px;font-size:13px;font-weight:800;letter-spacing:.12em;color:#1380b8">' + T("STEPS പിന്തുടരുക", "FOLLOW THE STEPS") + '</p><h2 style="margin:0;font-size:24px;line-height:1.35;color:#0b3d5c">' + T("Home Screen-ലെ Zest App ഐക്കൺ തുറക്കൂ 🎉", "Open the Zest App icon on your Home Screen 🎉") + '</h2><button id="zfb" style="margin-top:28px;background:none;border:0;color:#0b5d8f;font:700 14px inherit;font-family:inherit;letter-spacing:.08em">\u2190 ' + T("STEPS വീണ്ടും കാണുക", "SEE STEPS AGAIN") + '</button></div>';
+    o.innerHTML = '<div style="max-width:320px"><div class="zpop">\uD83C\uDF89</div><p style="margin:18px 0 8px;font-size:13px;font-weight:800;letter-spacing:.12em;color:#1380b8">' + T("STEPS പിന്തുടരുക", "FOLLOW THE STEPS") + '</p><h2 style="margin:0;font-size:24px;line-height:1.35;color:#0b3d5c">' + T("Home Screen-ലെ Zest App ഐക്കൺ തുറക്കൂ 🎉", "Open the Zest App icon on your Home Screen 🎉") + '</h2><button id="zfb" style="margin-top:28px;background:none;border:0;color:#0b5d8f;font:700 14px inherit;font-family:inherit;letter-spacing:.08em">\u2190 ' + T("STEPS വീണ്ടും കാണുക", "SEE STEPS AGAIN") + '</button></div>';
+    var cf = "", cols = ["#1e90cf", "#ffc44d", "#27a0dc", "#ff6b6b", "#3ecf8e", "#a78bfa", "#0b5d8f"];
+    for (var i = 0; i < 36; i++) { var sz = 6 + Math.random() * 7; cf += '<i class="zcf" style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + (sz * (Math.random() > .5 ? 1 : 2.2)).toFixed(1) + 'px;background:' + cols[i % cols.length] + ';animation-delay:' + (Math.random() * 1.6).toFixed(2) + 's;animation-duration:' + (2.4 + Math.random() * 2).toFixed(2) + 's;border-radius:' + (Math.random() > .6 ? "50%" : "2px") + '"></i>'; }
+    o.insertAdjacentHTML("afterbegin", '<div class="zcfw" aria-hidden="true">' + cf + '</div>');
     o.style.display = "flex";
     document.getElementById("zfb").onclick = function () { o.style.display = "none"; n = 0; draw(); };
   }
